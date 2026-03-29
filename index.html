@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cake Bros Bakery — Berwyn, IL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --terracotta: #D4856B;
+    --terracotta-dark: #B86E55;
+    --espresso: #3E2723;
+    --cream: #FFF8F0;
+    --blush: #F5C6C2;
+    --blush-light: #FBE4E2;
+    --morning-gold: #F5C871;
+    --latte: #C4A882;
+    --sage: #A8C5A0;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--espresso);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ───── Floating pastry decorations ───── */
+  .pastry-float {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.18;
+    animation: floatPastry 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .pastry-float:nth-child(2) { animation-delay: -2s; animation-duration: 10s; }
+  .pastry-float:nth-child(3) { animation-delay: -4s; animation-duration: 7s; }
+  .pastry-float:nth-child(4) { animation-delay: -1s; animation-duration: 9s; }
+  .pastry-float:nth-child(5) { animation-delay: -3s; animation-duration: 11s; }
+  .pastry-float:nth-child(6) { animation-delay: -5s; animation-duration: 8s; }
+
+  @keyframes floatPastry {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-18px) rotate(5deg); }
+    50% { transform: translateY(-8px) rotate(-3deg); }
+    75% { transform: translateY(-22px) rotate(4deg); }
+  }
+
+  /* ───── NAV ───── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255, 248, 240, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(212, 133, 107, 0.12);
+    transition: box-shadow 0.3s;
+  }
+  .nav.scrolled { box-shadow: 0 2px 24px rgba(62, 39, 35, 0.08); }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--terracotta);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--espresso);
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    position: relative;
+    transition: color 0.3s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--terracotta);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .mobile-toggle {
+    display: none;
+    background: none; border: none;
+    cursor: pointer; padding: 0.5rem;
+  }
+  .mobile-toggle span {
+    display: block; width: 24px; height: 2px;
+    background: var(--espresso);
+    margin: 5px 0;
+    transition: 0.3s;
+  }
+
+  /* ───── HERO ───── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, var(--terracotta) 0%, #C97A62 40%, #E8A690 100%);
+    overflow: hidden;
+    padding: 6rem 2rem 4rem;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero h1 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+    animation: fadeUp 1s ease-out;
+  }
+  .hero-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255, 248, 240, 0.85);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    animation: fadeUp 1s ease-out 0.15s both;
+  }
+  .hero-tagline {
+    font-size: 1.15rem;
+    color: rgba(255, 248, 240, 0.9);
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    animation: fadeUp 1s ease-out 0.3s both;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease-out 0.45s both;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    border-radius: 60px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.3s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary {
+    background: var(--cream);
+    color: var(--terracotta);
+    box-shadow: 0 4px 20px rgba(62, 39, 35, 0.18);
+  }
+  .btn-primary:hover { box-shadow: 0 8px 32px rgba(62, 39, 35, 0.25); }
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 2px solid rgba(255, 248, 240, 0.6);
+  }
+  .btn-outline:hover {
+    background: rgba(255, 248, 240, 0.15);
+    border-color: var(--cream);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 248, 240, 0.18);
+    border: 1px solid rgba(255, 248, 240, 0.25);
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    font-size: 0.85rem;
+    color: var(--cream);
+    margin-bottom: 1.8rem;
+    animation: fadeUp 1s ease-out 0.05s both;
+    backdrop-filter: blur(8px);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ───── SECTION SHARED ───── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: var(--terracotta);
+    margin-bottom: 0.3rem;
+  }
+  .section-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--espresso);
+    margin-bottom: 1rem;
+  }
+  .section-desc {
+    font-size: 1.05rem;
+    color: #6B5147;
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  /* ───── SPLIT PERSONALITY (Two Vibes) ───── */
+  .two-vibes {
+    background: white;
+  }
+  .vibes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    margin-top: 3rem;
+  }
+  .vibe-card {
+    padding: 3rem;
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s;
+  }
+  .vibe-card:hover { transform: translateY(-4px); }
+
+  .vibe-morning {
+    background: linear-gradient(145deg, #FFF8F0 0%, #FEF0E0 100%);
+    border: 1px solid rgba(196, 168, 130, 0.2);
+  }
+  .vibe-custom {
+    background: linear-gradient(145deg, #FFF0F0 0%, #FBE4E2 100%);
+    border: 1px solid rgba(245, 198, 194, 0.3);
+  }
+
+  .vibe-icon {
+    width: 56px; height: 56px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .vibe-morning .vibe-icon { background: rgba(196, 168, 130, 0.2); }
+  .vibe-custom .vibe-icon { background: rgba(245, 198, 194, 0.35); }
+
+  .vibe-card h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .vibe-card p {
+    font-size: 0.95rem;
+    color: #6B5147;
+    margin-bottom: 1.5rem;
+    line-height: 1.7;
+  }
+  .vibe-items {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .vibe-items li {
+    background: rgba(255,255,255,0.7);
+    padding: 0.45rem 1rem;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--espresso);
+    border: 1px solid rgba(62, 39, 35, 0.08);
+  }
+
+  /* ───── TRES LECHES SPOTLIGHT ───── */
+  .spotlight {
+    background: linear-gradient(180deg, white 0%, var(--cream) 100%);
+  }
+  .spotlight-card {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: center;
+    background: white;
+    border-radius: 28px;
+    padding: 3.5rem;
+    box-shadow: 0 8px 40px rgba(62, 39, 35, 0.06);
+    border: 1px solid rgba(212, 133, 107, 0.1);
+    margin-top: 2rem;
+  }
+  .spotlight-visual {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--blush-light) 0%, var(--blush) 50%, var(--terracotta) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .spotlight-visual::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 60%);
+  }
+  .spotlight-content h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .spotlight-content .spotlight-sub {
+    font-family: 'Caveat', cursive;
+    font-size: 1.15rem;
+    color: var(--terracotta);
+    margin-bottom: 1.2rem;
+  }
+  .spotlight-content p {
+    font-size: 1rem;
+    color: #6B5147;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+  .spotlight-stats {
+    display: flex;
+    gap: 2rem;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-number {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--terracotta);
+  }
+  .stat-label {
+    font-size: 0.8rem;
+    color: #8B7367;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ───── GALLERY ───── */
+  .gallery { background: var(--cream); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+  }
+  .gallery-tile {
+    aspect-ratio: 1;
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s;
+  }
+  .gallery-tile:hover { transform: scale(1.03); }
+  .gallery-tile:hover .gallery-overlay { opacity: 1; }
+
+  /* Gallery tile backgrounds set via inline styles with Unsplash images */
+
+  .gallery-icon {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    opacity: 0.35;
+  }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(62,39,35,0.65), transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 1.2rem;
+    opacity: 0.85;
+    transition: opacity 0.35s;
+  }
+  .gallery-tile:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  /* ───── HOW TO ORDER ───── */
+  .how-to-order { background: white; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .step {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+    background: var(--cream);
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .step:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 28px rgba(212, 133, 107, 0.12);
+  }
+  .step-number {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--terracotta);
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+  }
+  .step h4 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .step p {
+    font-size: 0.88rem;
+    color: #6B5147;
+    line-height: 1.6;
+  }
+  .step-connector {
+    display: none;
+  }
+
+  /* ───── REVIEWS ───── */
+  .reviews { background: var(--cream); }
+  .reviews-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  .star-display {
+    font-size: 1.5rem;
+    color: var(--morning-gold);
+    margin-bottom: 0.3rem;
+  }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 2px 16px rgba(62, 39, 35, 0.04);
+    border: 1px solid rgba(62, 39, 35, 0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(62, 39, 35, 0.08);
+  }
+  .review-stars { color: var(--morning-gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .review-text {
+    font-size: 0.95rem;
+    color: #5C4A42;
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    font-style: italic;
+  }
+  .review-author {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--espresso);
+  }
+  .review-date {
+    font-size: 0.78rem;
+    color: #8B7367;
+  }
+
+  /* ───── CTA BANNER ───── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
+    text-align: center;
+    padding: 5rem 2rem;
+  }
+  .cta-banner h2 {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+  .cta-banner p {
+    color: rgba(255, 248, 240, 0.85);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ───── FOOTER ───── */
+  .footer {
+    background: var(--espresso);
+    color: rgba(255, 248, 240, 0.7);
+    padding: 4rem 2rem 2rem;
+  }
+  .footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+  .footer-brand .footer-logo {
+    font-family: 'Caveat', cursive;
+    font-size: 2rem;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+  }
+  .footer-brand p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .footer h4 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--cream);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  .footer ul { list-style: none; }
+  .footer li { margin-bottom: 0.6rem; font-size: 0.88rem; }
+  .footer a {
+    color: rgba(255, 248, 240, 0.7);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer a:hover { color: var(--terracotta); }
+  .footer-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 248, 240, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    font-size: 0.82rem;
+  }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: rgba(255, 248, 240, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 248, 240, 0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: background 0.3s, color 0.3s;
+  }
+  .social-link:hover {
+    background: var(--terracotta);
+    color: white;
+  }
+
+  /* ───── SCROLL REVEAL ───── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ───── RESPONSIVE ───── */
+  @media (max-width: 900px) {
+    .vibes-grid { grid-template-columns: 1fr; }
+    .spotlight-card { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .mobile-toggle { display: block; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 100%; left: 0; right: 0;
+      background: var(--cream);
+      padding: 1.5rem 2rem;
+      gap: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+    .steps { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    section { padding: 4rem 1.2rem; }
+    .hero { padding: 5rem 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ NAVIGATION ═══════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Cake Bros</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#vibes">What We Do</a></li>
+      <li><a href="#spotlight">Famous Tres Leches</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#order">Custom Orders</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+  <!-- Floating pastries -->
+  <span class="pastry-float" style="top: 12%; left: 8%;">🧁</span>
+  <span class="pastry-float" style="top: 25%; right: 12%;">🍩</span>
+  <span class="pastry-float" style="bottom: 20%; left: 15%;">☕</span>
+  <span class="pastry-float" style="top: 60%; right: 8%;">🎂</span>
+  <span class="pastry-float" style="bottom: 30%; right: 25%;">🥐</span>
+  <span class="pastry-float" style="top: 45%; left: 5%;">🍰</span>
+
+  <div class="hero-content">
+    <div class="hero-badge">⭐ 4.4 stars · 414 reviews on Google</div>
+    <h1>Cake Bros</h1>
+    <p class="hero-subtitle">Bakery · Coffee · Community</p>
+    <p class="hero-tagline">Where every morning starts sweet and every celebration gets the cake it deserves. Berwyn's favorite since day one.</p>
+    <div class="hero-ctas">
+      <a href="#order" class="btn btn-primary">🎂 Order a Custom Cake</a>
+      <a href="#vibes" class="btn btn-outline">📍 Visit Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TWO VIBES ═══════ -->
+<section class="two-vibes" id="vibes">
+  <div class="container">
+    <div class="reveal" style="text-align: center; margin-bottom: 1rem;">
+      <p class="section-label">Two sides, one bakery</p>
+      <h2 class="section-title">A place for every moment</h2>
+      <p class="section-desc" style="margin: 0 auto;">Whether you're grabbing a morning latte or picking up a three-tier quinceañera cake, we've got you covered.</p>
+    </div>
+
+    <div class="vibes-grid">
+      <!-- Morning vibe -->
+      <div class="vibe-card vibe-morning reveal">
+        <div class="vibe-icon" style="background: url('https://images.unsplash.com/photo-1669162364316-a74b2d661d1e?w=200&h=200&fit=crop&q=80') center/cover; border-radius: 16px;"></div>
+        <h3>Mornings at Cake Bros</h3>
+        <p>Start your day the Berwyn way. Fresh-brewed coffee, still-warm donuts, and the kind of breakfast burrito that makes you rethink your alarm clock.</p>
+        <ul class="vibe-items">
+          <li>☕ Lattes & Cappuccinos</li>
+          <li>🍩 Fresh Donuts</li>
+          <li>🌯 Breakfast Burritos</li>
+          <li>🥐 Rosca de Guayaba</li>
+          <li>🧁 Muffins & Pastries</li>
+          <li>🥛 Horchata Latte</li>
+        </ul>
+      </div>
+
+      <!-- Custom vibe -->
+      <div class="vibe-card vibe-custom reveal">
+        <div class="vibe-icon" style="background: url('https://images.unsplash.com/photo-1622576890453-8e50b6f7d5b0?w=200&h=200&fit=crop&q=80') center/cover; border-radius: 16px;"></div>
+        <h3>Custom Creations</h3>
+        <p>Your big day deserves a showstopper. From elegant wedding tiers to the wildest kid's birthday theme you can dream up — we bring it to life.</p>
+        <ul class="vibe-items">
+          <li>💒 Wedding Cakes</li>
+          <li>🎀 Quinceañera Cakes</li>
+          <li>🎈 Birthday Cakes</li>
+          <li>🎓 Graduation Cakes</li>
+          <li>👶 Baby Showers</li>
+          <li>✨ Custom Designs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ TRES LECHES SPOTLIGHT ═══════ -->
+<section class="spotlight" id="spotlight">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <p class="section-label">What everyone's talking about</p>
+      <h2 class="section-title">Our Famous Tres Leches</h2>
+    </div>
+
+    <div class="spotlight-card reveal">
+      <div class="spotlight-visual" style="background: url('https://images.unsplash.com/photo-1673974798330-23e8f4c9ae05?w=800&h=800&fit=crop&q=80') center/cover;"></div>
+      <div class="spotlight-content">
+        <h3>The One Everyone Orders</h3>
+        <p class="spotlight-sub">A Cake Bros original — made fresh every single morning</p>
+        <p>Three milks soaked into the lightest sponge you'll ever taste, topped with real whipped cream and a dusting of cinnamon. It's the cake that put us on the map, and the reason regulars drive across town. One bite and you'll understand why "just a small slice" never happens.</p>
+        <div class="spotlight-stats">
+          <div class="stat">
+            <div class="stat-number">414</div>
+            <div class="stat-label">Reviews</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">4.4</div>
+            <div class="stat-label">Stars</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number">#1</div>
+            <div class="stat-label">Best Seller</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ GALLERY ═══════ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <p class="section-label">From our kitchen to yours</p>
+      <h2 class="section-title">A Taste of What We Make</h2>
+      <p class="section-desc" style="margin: 0 auto 1rem;">Every item handmade, every design one-of-a-kind.</p>
+    </div>
+
+    <div class="gallery-grid reveal">
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1584158531319-96912adae663?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Wedding Cake</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1669162364316-a74b2d661d1e?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Latte Art</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1706341841342-4e0dca94e983?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Rosca de Guayaba</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1622576897152-a2c731e59e6e?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Birthday Cake</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1653936392747-cbbf97f8d45c?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Quinceañera Cake</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1732988978909-3053bd870c6b?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Fresh Donuts</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1673974798330-23e8f4c9ae05?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Tres Leches</span></div>
+      </div>
+      <div class="gallery-tile" style="background: url('https://images.unsplash.com/photo-1639098620661-3d47712d8a2a?w=600&h=600&fit=crop&q=80') center/cover;">
+        <div class="gallery-overlay"><span class="gallery-label">Cupcake Box</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ HOW TO ORDER CUSTOM ═══════ -->
+<section class="how-to-order" id="order">
+  <div class="container">
+    <div class="reveal" style="text-align: center;">
+      <p class="section-label">It's easier than you think</p>
+      <h2 class="section-title">How to Order a Custom Cake</h2>
+      <p class="section-desc" style="margin: 0 auto;">Four simple steps from "I have an idea" to "this cake is incredible."</p>
+    </div>
+
+    <div class="steps reveal">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h4>Tell Us Your Vision</h4>
+        <p>Call, DM, or stop by. Share your theme, colors, flavors, date — we'll take it from there.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h4>We Design It</h4>
+        <p>Our team sketches your cake and sends you a preview. We tweak until it's exactly right.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h4>Taste Test</h4>
+        <p>Pick your flavors. Vanilla, chocolate, tres leches, red velvet — or go wild with a custom combo.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">4</div>
+        <h4>Pickup Day!</h4>
+        <p>Your cake is ready. Come grab it fresh, take a photo, and get ready for the "wow" moment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ REVIEWS ═══════ -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <p class="section-label">What the neighborhood says</p>
+      <h2 class="section-title">Love from Our Customers</h2>
+      <div class="star-display">★★★★☆</div>
+      <p style="color: #6B5147;">4.4 out of 5 · Based on 414 reviews</p>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The donut was so soft and delicious & the staff was so kind. This place feels like family. We come here every Saturday morning now."</p>
+        <p class="review-author">Maria G.</p>
+        <p class="review-date">2 weeks ago</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ordered a custom cake for my daughter's quinceañera and it was STUNNING. They nailed the design perfectly. Everyone asked where we got it."</p>
+        <p class="review-author">Carlos R.</p>
+        <p class="review-date">1 month ago</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best tres leches in Berwyn, hands down. The coffee is great too — my go-to morning stop on the way to work. Love this spot."</p>
+        <p class="review-author">Jessica T.</p>
+        <p class="review-date">3 weeks ago</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Stopped by for a quick coffee and ended up trying the rosca de guayaba. Changed my life. The horchata latte is also incredible."</p>
+        <p class="review-author">David M.</p>
+        <p class="review-date">1 week ago</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"My wedding cake from Cake Bros was everything I dreamed of. Three tiers, beautiful flowers, and it tasted even better than it looked."</p>
+        <p class="review-author">Sophia & Luis</p>
+        <p class="review-date">2 months ago</p>
+      </div>
+
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Breakfast burritos are seriously underrated here. And the staff remembers your name after two visits. That's real community."</p>
+        <p class="review-author">Miguel A.</p>
+        <p class="review-date">5 days ago</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CTA BANNER ═══════ -->
+<section class="cta-banner">
+  <h2>Ready to make something sweet?</h2>
+  <p>Whether it's a morning pick-me-up or the cake of your dreams, we're here for you.</p>
+  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+    <a href="tel:+17085551234" class="btn btn-primary">📞 Call Us</a>
+    <a href="#order" class="btn btn-outline" style="border-color: rgba(255,248,240,0.5); color: var(--cream);">🎂 Order Custom Cake</a>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">Cake Bros</div>
+      <p>A modern Mexican-American bakery in the heart of Berwyn. Fresh coffee every morning, custom cakes for every occasion, and a whole lot of love in everything we make.</p>
+    </div>
+
+    <div>
+      <h4>Visit Us</h4>
+      <ul>
+        <li>6737 W 26th St</li>
+        <li>Berwyn, IL 60402</li>
+        <li style="margin-top: 0.8rem;"><a href="tel:+17085551234">(708) 555-1234</a></li>
+        <li><a href="mailto:hello@cakebros.com">hello@cakebros.com</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Hours</h4>
+      <ul class="footer-hours">
+        <li><span>Mon – Fri</span><span>6am – 8pm</span></li>
+        <li><span>Saturday</span><span>7am – 9pm</span></li>
+        <li><span>Sunday</span><span>7am – 6pm</span></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#vibes">What We Do</a></li>
+        <li><a href="#order">Custom Orders</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>Made with ❤️ by the Bros · © 2026 Cake Bros Bakery</p>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Instagram">IG</a>
+      <a href="#" class="social-link" aria-label="Facebook">FB</a>
+      <a href="#" class="social-link" aria-label="TikTok">TT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu toggle
+  const mobileToggle = document.getElementById('mobileToggle');
+  const navLinks = document.getElementById('navLinks');
+  mobileToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('open');
+  });
+
+  // Close mobile menu on link click
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const revealElements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealElements.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
